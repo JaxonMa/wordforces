@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Wordforces
+.env
+.venv/
+node_modules/
+*.db
+backend/static/generated/
+.DS_Store
+frontend/dist/
+*.tsbuildinfo
