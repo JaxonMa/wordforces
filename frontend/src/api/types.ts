@@ -76,3 +76,98 @@ export interface PlacementResult {
   fuzzy_count: number;
   unknown_count: number;
 }
+
+export interface PracticeItem {
+  word_detail: WordDetail;
+  is_review: boolean;
+  predicted_familiarity: number;
+  stability_days: number | null;
+  repetition: number;
+  last_reviewed_at: string | null;
+}
+
+export interface PracticeQueue {
+  due_count: number;
+  new_count: number;
+  items: PracticeItem[];
+}
+
+export interface ReviewResult {
+  stability_days: number;
+  repetition: number;
+  lapses: number;
+  next_review_at: string;
+}
+
+export interface PracticeStats {
+  total_learned: number;
+  due_now: number;
+  average_familiarity: number;
+  by_book: Record<string, { learned: number; mastered: number }>;
+}
+
+export interface Option {
+  option_id: string;
+  translation: string;
+}
+
+export interface RankedQuestion {
+  match_id: string;
+  word: string;
+  word_rating: number;
+  us_phonetic: string | null;
+  uk_phonetic: string | null;
+  options: Option[];
+}
+
+export interface ChampionshipQuestion {
+  match_id: string;
+  word_rating: number;
+  word_length: number;
+  first_letter: string;
+  translations: { type: string; translation: string }[];
+}
+
+export interface MatchResult {
+  is_correct: boolean;
+  correct_option_id?: string;
+  expected_word?: string;
+  word_detail: WordDetail;
+  rating_before: number;
+  rating_after: number;
+  delta: number;
+  expected_score: number;
+  k_factor: number;
+}
+
+export interface Page<T> {
+  items: T[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+
+export interface LeaderboardRow {
+  position: number;
+  user_id: number;
+  username: string;
+  rating: number;
+  rank: RankInfo;
+  is_calibrated: boolean;
+}
+
+export interface RatingPoint {
+  id: number;
+  mode: string;
+  word: string | null;
+  rating_after: number;
+  delta: number;
+  created_at: string;
+}
+
+export interface Conversion {
+  direction: 'rating_to_vocab' | 'vocab_to_rating';
+  vocab_range: Range | null;
+  rating_range: Range | null;
+  rank: RankInfo;
+}

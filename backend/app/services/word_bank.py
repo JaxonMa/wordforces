@@ -2,6 +2,7 @@
 
 import json
 import random
+import re
 from functools import lru_cache
 
 from ..config import DATA_DIR
@@ -10,12 +11,27 @@ from ..core.vocab_estimator import VocabEstimator
 BOOKS = ("cet4", "cet6", "ielts", "toefl")
 
 
-def _merge(target: list, items: list, key: str) -> None:
-    seen = {(item.get("type"), item[key]) for item in target}
+def _meanings(text: str) -> set[str]:
+    return {part for part in re.split(r"[,，;；、]", "".join(text.split())) if part}
+
+
+def _merge_translations(target: list, items: list) -> None:
+    """合并各词库的释义，丢弃同词性下没有新义项的重复条目。"""
     for item in items:
         cleaned = {name: value.strip() for name, value in item.items()}
-        if (cleaned.get("type"), cleaned[key]) not in seen:
-            seen.add((cleaned.get("type"), cleaned[key]))
+        seen = set().union(
+            *(_meanings(t["translation"]) for t in target if t.get("type") == cleaned.get("type"))
+        )
+        if not _meanings(cleaned["translation"]) <= seen:
+            target.append(cleaned)
+
+
+def _merge(target: list, items: list, key: str) -> None:
+    seen = {item[key] for item in target}
+    for item in items:
+        cleaned = {name: value.strip() for name, value in item.items()}
+        if cleaned[key] not in seen:
+            seen.add(cleaned[key])
             target.append(cleaned)
 
 
@@ -55,7 +71,7 @@ class WordBank:
             entry["books"].append(book)
         entry["us_phonetic"] = entry["us_phonetic"] or raw.get("us") or None
         entry["uk_phonetic"] = entry["uk_phonetic"] or raw.get("uk") or None
-        _merge(entry["translations"], raw.get("translations", []), "translation")
+        _merge_translations(entry["translations"], raw.get("translations", []))
         _merge(entry["phrases"], raw.get("phrases", []), "phrase")
         _merge(entry["sentences"], raw.get("sentences", []), "sentence")
 

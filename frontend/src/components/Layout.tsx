@@ -1,4 +1,8 @@
 import DarkModeRounded from '@mui/icons-material/DarkModeRounded';
+import EmojiEventsRounded from '@mui/icons-material/EmojiEventsRounded';
+import LeaderboardRounded from '@mui/icons-material/LeaderboardRounded';
+import MenuBookRounded from '@mui/icons-material/MenuBookRounded';
+import SwapHorizRounded from '@mui/icons-material/SwapHorizRounded';
 import HomeRounded from '@mui/icons-material/HomeRounded';
 import LightModeRounded from '@mui/icons-material/LightModeRounded';
 import LogoutRounded from '@mui/icons-material/LogoutRounded';
@@ -11,6 +15,10 @@ import { useAuth } from './AuthProvider';
 
 export const NAV_ITEMS: { to: string; label: string; icon: typeof HomeRounded; hue: Hue }[] = [
   { to: '/', label: '大厅', icon: HomeRounded, hue: 'hueBlue' },
+  { to: '/practice', label: '练习', icon: MenuBookRounded, hue: 'hueTeal' },
+  { to: '/ranked', label: '巅峰', icon: EmojiEventsRounded, hue: 'hueBlue' },
+  { to: '/leaderboard', label: '排行', icon: LeaderboardRounded, hue: 'hueAmber' },
+  { to: '/converter', label: '换算', icon: SwapHorizRounded, hue: 'hueViolet' },
 ];
 
 function NavItem({ to, label, icon: Icon, hue }: (typeof NAV_ITEMS)[number]) {

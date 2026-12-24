@@ -1,18 +1,13 @@
 import { Box, Button, Card, LinearProgress, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { api, errorMessage } from '../api/client';
 import type { Judgment, PlacementAnswer, PlacementQuestion, PlacementResult, PlacementStart, Step } from '../api/types';
+import { JudgmentButtons, useKeys } from '../components/answering';
 import { useAuth } from '../components/AuthProvider';
 import { ErrorAlert, Loading, PageTitle, StatCard, grid } from '../components/common';
 import { RankBadge } from '../components/RankBadge';
 import { Phonetics, WordDetailView } from '../components/WordDetailView';
-
-const CHOICES: { judgment: Judgment; label: string; color: 'success' | 'warning' | 'error' }[] = [
-  { judgment: 'known', label: '认识', color: 'success' },
-  { judgment: 'fuzzy', label: '模糊', color: 'warning' },
-  { judgment: 'unknown', label: '不认识', color: 'error' },
-];
 
 export function PlacementPage() {
   const { user, refresh } = useAuth();
@@ -91,20 +86,11 @@ export function PlacementPage() {
     }
   }, [session, feedback, finish]);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.repeat) return;
-      if (step === 'question_ready') {
-        const choice = CHOICES[Number(event.key) - 1];
-        if (choice) void answer(choice.judgment);
-      } else if (step === 'feedback' && event.key === 'Enter') {
-        event.preventDefault();
-        next();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [step, answer, next]);
+  useKeys((key) => {
+    if (step !== 'feedback' || key !== 'Enter') return false;
+    next();
+    return true;
+  });
 
   if (user?.is_calibrated && !result && step === 'idle') return <Navigate to="/" replace />;
 
@@ -170,20 +156,7 @@ export function PlacementPage() {
               </Button>
             </Stack>
           ) : (
-            <Box sx={grid(160)}>
-              {CHOICES.map((choice, index) => (
-                <Button
-                  key={choice.judgment}
-                  variant="contained"
-                  color={choice.color}
-                  size="large"
-                  disabled={step === 'submitting'}
-                  onClick={() => answer(choice.judgment)}
-                >
-                  {choice.label}（{index + 1}）
-                </Button>
-              ))}
-            </Box>
+            <JudgmentButtons disabled={step === 'submitting'} onSelect={answer} />
           )}
         </Stack>
       )}

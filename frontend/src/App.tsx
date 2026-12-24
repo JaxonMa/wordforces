@@ -4,9 +4,13 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './components/AuthProvider';
 import { ErrorAlert, Loading } from './components/common';
 import { Layout } from './components/Layout';
+import { ConverterPage } from './pages/ConverterPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
+import { LeaderboardPage } from './pages/LeaderboardPage';
 import { PlacementPage } from './pages/PlacementPage';
+import { PracticePage } from './pages/PracticePage';
+import { RankedPage } from './pages/RankedPage';
 
 function RequireAuth({ children }: { children: ReactElement }) {
   const { user, loading, error, refresh } = useAuth();
@@ -29,6 +33,10 @@ export function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/" element={<RequireAuth><HomePage /></RequireAuth>} />
         <Route path="/placement" element={<RequireAuth><PlacementPage /></RequireAuth>} />
+        <Route path="/converter" element={<ConverterPage />} />
+        <Route path="/practice" element={<RequireAuth><PracticePage /></RequireAuth>} />
+        <Route path="/ranked" element={<RequireAuth><RankedPage /></RequireAuth>} />
+        <Route path="/leaderboard" element={<RequireAuth><LeaderboardPage /></RequireAuth>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
