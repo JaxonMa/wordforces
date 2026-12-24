@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """读取 backend/.env 配置。"""
 
 import os

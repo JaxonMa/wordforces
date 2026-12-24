@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { Box, Button } from '@mui/material';
 import { useEffect, useRef } from 'react';
 import type { Judgment } from '../api/types';

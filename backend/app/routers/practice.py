@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """练习战：不影响 Rating，按记忆曲线安排复习。"""
 
 from fastapi import APIRouter, Depends, Query

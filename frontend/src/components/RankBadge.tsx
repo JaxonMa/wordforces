@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { Box, alpha } from '@mui/material';
 import type { RankInfo } from '../api/types';
 import { tierColors } from '../theme/tokens';

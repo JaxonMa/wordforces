@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 from fastapi import APIRouter, Depends, Query
 
 from ..core.rating_engine import rank_info

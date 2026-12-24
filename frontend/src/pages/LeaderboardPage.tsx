@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import {
   Card, FormControlLabel, Pagination, Stack, Switch, Table, TableBody, TableCell, TableHead, TableRow, Typography,
 } from '@mui/material';

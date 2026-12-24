@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 from datetime import datetime, timedelta
 
 from app.core import memory_curve
@@ -97,3 +98,20 @@ def test_leaderboard_and_word(client, new_user):
     assert client.get("/api/v1/words/Abandon", headers=headers).json()["word"] == "abandon"
     assert code(client.get("/api/v1/words/qwertyuiop", headers=headers)) == "NOT_FOUND"
     assert client.get("/api/v1/leaderboard?page_size=101", headers=headers).status_code == 400
+
+
+def test_shadow_date_selection():
+    from types import SimpleNamespace
+
+    from app.core import shadow_duel
+
+    today = datetime(2026, 2, 28).date()
+
+    def day(age, words):
+        created = datetime(2026, 2, 28) - timedelta(days=age)
+        return [SimpleNamespace(created_at=created, word=w) for w in words]
+
+    records = day(36, "abc") + day(33, "abc") + day(30, "ab") + day(28, "abca") + day(10, "abc")
+    best, chosen = shadow_duel.select_shadow_date(records, today)
+    assert (today - best).days == 28 and [r.word for r in chosen] == list("abc")
+    assert shadow_duel.select_shadow_date(day(24, "abc"), today) is None

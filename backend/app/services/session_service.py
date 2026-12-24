@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """game_sessions 的读写。题目与作答状态只保存在服务端。"""
 
 import json

@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 from datetime import datetime
 
 from sqlalchemy import ForeignKey, Index, String, Text, UniqueConstraint

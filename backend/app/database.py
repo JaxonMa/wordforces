@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 from datetime import datetime, timezone
 
 from sqlalchemy import create_engine, event

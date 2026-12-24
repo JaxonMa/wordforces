@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """统一错误体。"""
 
 STATUS_BY_CODE = {

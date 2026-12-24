@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 /** Material You 色彩角色，Light / Dark 各一套。 */
 export const schemes = {
   light: {

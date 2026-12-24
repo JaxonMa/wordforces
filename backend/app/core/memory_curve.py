@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """遗忘曲线：熟练度预测 R(t)=exp(-ln2·Δt/稳定度) 与复习调度。"""
 
 import math

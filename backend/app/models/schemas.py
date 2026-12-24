@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 from enum import Enum
 
 from pydantic import BaseModel, Field, field_validator

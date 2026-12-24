@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import type { WordDetail } from '../api/types';
 

@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """定级赛：15 题自适应，结束时按表现分写入 Rating。"""
 
 from fastapi import APIRouter, Depends

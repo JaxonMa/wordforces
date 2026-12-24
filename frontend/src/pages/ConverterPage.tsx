@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { Box, Button, Card, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useState, type FormEvent } from 'react';
 import { api, errorMessage } from '../api/client';

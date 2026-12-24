@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session

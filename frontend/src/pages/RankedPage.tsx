@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import LockRounded from '@mui/icons-material/LockRounded';
 import { Box, Button, Card, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useState, type FormEvent } from 'react';
@@ -8,6 +9,7 @@ import { useKeys } from '../components/answering';
 import { useAuth } from '../components/AuthProvider';
 import { BookSelect } from '../components/BookSelect';
 import { ErrorAlert, Loading, PageTitle } from '../components/common';
+import { OptionList } from '../components/OptionList';
 import { RankBadge } from '../components/RankBadge';
 import { Phonetics, WordDetailView } from '../components/WordDetailView';
 
@@ -80,17 +82,8 @@ export function RankedPage() {
       void start();
       return true;
     }
-    const option = ranked?.options[Number(key) - 1];
-    if (step !== 'question_ready' || !option) return false;
-    choose(option.option_id);
-    return true;
+    return false;
   });
-
-  const optionColor = (optionId: string) => {
-    if (result?.correct_option_id === optionId) return 'success';
-    if (result && selected === optionId) return 'error';
-    return undefined;
-  };
 
   return (
     <Stack spacing={2}>
@@ -157,24 +150,13 @@ export function RankedPage() {
                 </Typography>
                 <Phonetics us={ranked.us_phonetic} uk={ranked.uk_phonetic} />
               </Card>
-              <Stack spacing={1}>
-                {ranked.options.map((option, index) => (
-                  <Button
-                    key={option.option_id}
-                    variant={optionColor(option.option_id) ? 'contained' : 'outlined'}
-                    color={optionColor(option.option_id) ?? 'primary'}
-                    onClick={() => choose(option.option_id)}
-                    sx={{
-                      justifyContent: 'flex-start',
-                      textAlign: 'left',
-                      py: 1.5,
-                      pointerEvents: step === 'question_ready' ? 'auto' : 'none',
-                    }}
-                  >
-                    {index + 1}. {option.translation}
-                  </Button>
-                ))}
-              </Stack>
+              <OptionList
+                options={ranked.options}
+                selected={selected}
+                correct={result?.correct_option_id}
+                disabled={step !== 'question_ready'}
+                onSelect={choose}
+              />
             </>
           )}
 

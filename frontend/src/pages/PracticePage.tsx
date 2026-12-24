@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { Box, Button, Card, Chip, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { api, errorMessage } from '../api/client';

@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { Alert, Box, Button, Card, CardContent, LinearProgress, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import type { Hue } from '../theme/tokens';

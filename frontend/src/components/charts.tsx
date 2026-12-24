@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { Box, Typography, useTheme } from '@mui/material';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { RatingPoint } from '../api/types';

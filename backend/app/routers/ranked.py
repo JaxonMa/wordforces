@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """巅峰赛（四选一）与巅峰万强赛（按释义拼写）。"""
 
 import re
@@ -62,7 +63,7 @@ def answer_ranked(body: RankedAnswerRequest, user: User = Depends(current_user),
     entry = get_word_bank().get(payload["word"])
     is_correct = body.selected_option_id == payload["correct_option_id"]
     session.is_finished = True
-    result = duel_service.settle(db, user, entry, is_correct, "ranked", payload["options"])
+    result = duel_service.settle(db, user, entry, is_correct, "ranked", {k: payload[k] for k in ("options", "correct_option_id")})
     db.commit()
     return {
         "match_id": session.id,

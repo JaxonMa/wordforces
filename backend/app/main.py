@@ -1,4 +1,5 @@
-"""FastAPI 入口。本项目代码由 AI 辅助生成，范围见根目录 README.md。"""
+# AI 辅助生成，见根目录 README.md
+"""FastAPI 入口。"""
 
 import logging
 from contextlib import asynccontextmanager
@@ -13,7 +14,7 @@ from starlette.exceptions import HTTPException
 from .config import STATIC_DIR, settings
 from .database import Base, engine
 from .errors import AppError, error_body
-from .routers import auth, health, placement, practice, profile, ranked, words
+from .routers import ai, auth, health, placement, practice, profile, ranked, shadow_duel, words
 from .services.word_bank import get_word_bank
 
 logger = logging.getLogger(__name__)
@@ -55,7 +56,7 @@ async def handle_unexpected_error(_request: Request, error: Exception):
     return JSONResponse(error_body("INTERNAL_ERROR", "服务器内部错误"), 500)
 
 
-for module in (health, auth, words, placement, ranked, practice, profile):
+for module in (health, auth, words, placement, ranked, practice, profile, shadow_duel, ai):
     app.include_router(module.router, prefix="/api/v1")
 
 STATIC_DIR.mkdir(exist_ok=True)

@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """Codeforces 风格 Rating、定级表现分与十段位映射。"""
 
 import math

@@ -1,4 +1,7 @@
+// AI 辅助生成，见根目录 README.md
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
+/** 后端静态资源的源；同源部署时为当前站点。 */
+export const API_ORIGIN = new URL(BASE_URL, window.location.origin).origin;
 const TOKEN_KEY = 'wf_access_token';
 
 export const tokenStore = {

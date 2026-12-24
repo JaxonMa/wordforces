@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 def test_health(client):
     body = client.get("/api/v1/health").json()
     assert body["status"] == "ok" and body["word_count"] == 12895

@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 export type Judgment = 'known' | 'fuzzy' | 'unknown';
 export type BookId = 'cet4' | 'cet6' | 'ielts' | 'toefl' | 'all';
 export type Step = 'idle' | 'loading' | 'question_ready' | 'submitting' | 'feedback' | 'completed' | 'error';
@@ -170,4 +171,36 @@ export interface Conversion {
   vocab_range: Range | null;
   rating_range: Range | null;
   rank: RankInfo;
+}
+
+export interface DuelStatus {
+  status: 'available' | 'unavailable';
+  shadow_date: string | null;
+  shadow_question_count: number | null;
+  shadow_correct_count: number | null;
+  unavailable_reason: string | null;
+}
+
+export interface DuelQuestion extends Omit<RankedQuestion, 'match_id'> {
+  question_index: number;
+}
+
+export interface Duel {
+  duel_id: string;
+  shadow_date: string;
+  total_questions: number;
+  questions: DuelQuestion[];
+}
+
+export interface DuelAnswer {
+  is_correct: boolean;
+  correct_option_id: string;
+  shadow_was_correct: boolean;
+}
+
+export interface DuelOutcome {
+  total_questions: number;
+  current_correct_count: number;
+  shadow_correct_count: number;
+  result: 'win' | 'lose' | 'draw';
 }

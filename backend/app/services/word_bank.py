@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """加载四个词库与 ratings.json，并提供按分数区间抽词。"""
 
 import json

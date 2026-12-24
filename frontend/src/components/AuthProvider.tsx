@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { api, errorMessage, setUnauthorizedHandler, tokenStore } from '../api/client';
 import type { AuthResponse, UserProfile } from '../api/types';

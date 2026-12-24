@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 import os
 import tempfile
 from pathlib import Path

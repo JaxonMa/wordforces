@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 import pytest
 
 from app.core import rating_engine as engine

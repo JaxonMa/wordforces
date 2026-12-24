@@ -1,3 +1,4 @@
+// AI 辅助生成，见根目录 README.md
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { schemes, type Scheme } from './tokens';

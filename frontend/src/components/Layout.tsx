@@ -1,3 +1,6 @@
+// AI 辅助生成，见根目录 README.md
+import ContrastRounded from '@mui/icons-material/ContrastRounded';
+import ScienceRounded from '@mui/icons-material/ScienceRounded';
 import DarkModeRounded from '@mui/icons-material/DarkModeRounded';
 import EmojiEventsRounded from '@mui/icons-material/EmojiEventsRounded';
 import LeaderboardRounded from '@mui/icons-material/LeaderboardRounded';
@@ -17,6 +20,8 @@ export const NAV_ITEMS: { to: string; label: string; icon: typeof HomeRounded; h
   { to: '/', label: '大厅', icon: HomeRounded, hue: 'hueBlue' },
   { to: '/practice', label: '练习', icon: MenuBookRounded, hue: 'hueTeal' },
   { to: '/ranked', label: '巅峰', icon: EmojiEventsRounded, hue: 'hueBlue' },
+  { to: '/shadow-duel', label: '对决', icon: ContrastRounded, hue: 'hueTeal' },
+  { to: '/ai-lab', label: 'AI', icon: ScienceRounded, hue: 'hueViolet' },
   { to: '/leaderboard', label: '排行', icon: LeaderboardRounded, hue: 'hueAmber' },
   { to: '/converter', label: '换算', icon: SwapHorizRounded, hue: 'hueViolet' },
 ];

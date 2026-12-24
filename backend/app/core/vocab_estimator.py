@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """词汇量与 Rating 的双向区间换算。"""
 
 import math

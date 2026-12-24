@@ -1,3 +1,4 @@
+# AI 辅助生成，见根目录 README.md
 """选择题生成与 Rating 结算。"""
 
 import json
@@ -65,7 +66,7 @@ def pick_championship_word(db: Session, user: User) -> dict:
     return get_word_bank().pick(low, high, "cet6", exclude=recent + unspellable)[0]
 
 
-def settle(db: Session, user: User, entry: dict, correct: bool, mode: str, options: list | None = None) -> dict:
+def settle(db: Session, user: User, entry: dict, correct: bool, mode: str, snapshot: dict | None = None) -> dict:
     """结算一题：更新用户 Rating 并写入流水（由调用方提交事务）。"""
     rated_count = db.scalar(
         select(func.count())
@@ -86,7 +87,7 @@ def settle(db: Session, user: User, entry: dict, correct: bool, mode: str, optio
             rating_after=change["rating_after"],
             delta=change["delta"],
             is_rated=True,
-            options_json=json.dumps(options, ensure_ascii=False) if options else None,
+            options_json=json.dumps(snapshot, ensure_ascii=False) if snapshot else None,
         )
     )
     return {**change, "rank": rating_engine.rank_info(user.rating)}
