@@ -231,3 +231,5 @@ backend/static/generated/
 .DS_Store
 frontend/dist/
 *.tsbuildinfo
+*.db-wal
+*.db-shm
